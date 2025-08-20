@@ -9,7 +9,7 @@
 #include <iomanip>
 #include <sstream>  
 #include <pylon/PylonIncludes.h>
-#include <cv_bridge/cv_bridge.h>
+#include <cv_bridge/cv_bridge.hpp>
 #include <opencv2/imgproc/imgproc.hpp>
 #include <opencv2/imgcodecs.hpp>
 
