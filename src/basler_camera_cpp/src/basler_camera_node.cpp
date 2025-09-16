@@ -89,6 +89,7 @@ BaslerCameraNode::BaslerCameraNode(
       std::placeholders::_2
     )
   );
+  grab_thread_ = std::thread(&BaslerCameraNode::grabLoop, this);
 }
 
 BaslerCameraNode::~BaslerCameraNode()
@@ -162,6 +163,8 @@ void BaslerCameraNode::grabLoop()
   CImageFormatConverter format_converter;
   format_converter.OutputPixelFormat = PixelType_BGR8packed;
   CPylonImage pylon_image;
+
+  camera_->StartGrabbing();
 
   while (rclcpp::ok() && camera_->IsGrabbing()) {
     CGrabResultPtr result;
